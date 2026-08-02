@@ -1,7 +1,7 @@
 ---
-title: "SummoningForm and TimelineEntry: Contact and About Components"
+title: "SummoningForm, TimelineEntry, and TraitSigilGrid Guide"
 sidebarTitle: "Summoning Form"
-description: "SummoningForm renders the contact page form with neon-styled inputs and a submit button. TimelineEntry and TraitSigilGrid power the About page biography sections."
+description: "SummoningForm is a self-contained contact form with simulated submit state. TimelineEntry and TraitSigilGrid power the work history and personality traits."
 ---
 
 The contact and about pages of sys.witch share a family of self-contained, stateful components. `SummoningForm` handles all user-facing contact functionality entirely on the client — no backend required. `TimelineEntry` threads the work history together with an animated left-rail timeline, and `TraitSigilGrid` renders a five-up grid of personality sigils that define the portfolio owner's character.
@@ -27,7 +27,7 @@ Each label is rendered in `font-mono text-xs text-neon-magenta uppercase trackin
 `SummoningForm` is a **static, front-end-only** form. There is no backend endpoint or `mailto:` link wired up in the current implementation. The `onSubmit` handler:
 
 1. Calls `event.preventDefault()` to block native submission.
-2. Sets an `isSubmitting` boolean to `true`, causing the submit button to pulse and display `"Channeling..."`.
+2. Sets an `isSubmitting` boolean to `true`, causing the submit button (normally labelled `"Send The Signal"`) to pulse and display `"Channeling..."`.
 3. After 1 500 ms simulates completion: `isSubmitting` returns to `false` and `isSuccess` is set to `true`.
 4. After a further 3 000 ms `isSuccess` resets to `false`, returning the form to its default state.
 
@@ -149,7 +149,7 @@ The grid uses `grid-cols-2 md:grid-cols-3 lg:grid-cols-5` so all five tiles sit 
 2. The trait's sigil icon at `size={32}`, centred in the box.
 3. The trait name in `font-mono text-sm text-text-secondary` below.
 
-On hover the tile lifts with `-translate-y-2`, the border brightens to full `neon-{color}`, a matching `shadow-glow-{color}` appears, and the sigil icon rotates 180° — all via Framer Motion `whileInView` stagger (`delay: index * 0.1`).
+Each tile has a Framer Motion entrance animation (`whileInView`, `once: true`) with a stagger delay of `index * 0.1s`. On hover the tile lifts with `-translate-y-2`, the border brightens to full `neon-{color}`, a matching `shadow-glow-{color}` appears, and the sigil icon rotates 180° via CSS `group-hover:rotate-180`.
 
 ### Props
 

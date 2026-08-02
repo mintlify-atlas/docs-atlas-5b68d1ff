@@ -1,7 +1,7 @@
 ---
-title: "RitualReport: Case Study Section Renderer"
+title: "RitualReport: Multi-Section Case Study Page Renderer"
 sidebarTitle: "Ritual Report"
-description: "RitualReport renders a multi-section case study from the caseStudies data file, displaying problem, goal, process, design decisions, dev decisions, and results."
+description: "RitualReport renders case study objects as vertical scroll articles with per-section whileInView animations and a watermark sigil behind the text content."
 ---
 
 `RitualReport` is the full-page case study renderer used on the Case Studies page. It accepts a single case study object and lays out every section of the narrative in a flowing vertical timeline — each section scrolls into view with a Framer Motion fade-and-rise animation as the user reaches it. A large, watermark-scale sigil icon sits behind the entire article at 5% opacity to ground the piece in the site's occult visual language.

@@ -1,5 +1,5 @@
 ---
-title: "Get Up and Running with Sys.Witch V2"
+title: "Sys.Witch V2 Quickstart: Preview and Local Setup Guide"
 sidebarTitle: "Quickstart"
 description: "Download Sys.Witch V2, open it locally in your browser, and preview every portfolio page in under five minutes — no build tools or Node.js required."
 ---
@@ -60,16 +60,16 @@ You need nothing beyond a modern browser and one of the two retrieval methods be
   </Step>
 
   <Step title="Preview the portfolio pages">
-    With the local server running, you can open each portfolio section directly by appending its filename to the local URL:
+    With the local server running, you can open each portfolio section directly by appending its path to the local URL:
 
     | Page | Local URL (example) |
     |---|---|
     | Homepage | `http://localhost:3000/index.html` |
-    | About | `http://localhost:3000/about.html` |
-    | Projects | `http://localhost:3000/projects.html` |
-    | Skills | `http://localhost:3000/skills.html` |
-    | Writing | `http://localhost:3000/writing.html` |
-    | Contact | `http://localhost:3000/contact.html` |
+    | About | `http://localhost:3000/pages/About.html` |
+    | Projects | `http://localhost:3000/pages/Projects.html` |
+    | Skills | `http://localhost:3000/pages/Skills.html` |
+    | Writing | `http://localhost:3000/pages/Writing.html` |
+    | Contact | `http://localhost:3000/pages/Contact.html` |
 
     The `PortalNav` navigation bar renders on every page and links to all sections, so you can also navigate by clicking once the homepage loads.
   </Step>
@@ -86,7 +86,7 @@ You need nothing beyond a modern browser and one of the two retrieval methods be
     data/sigils.js        # SVG sigil definitions used by the icon system
     ```
 
-    Personal information (your name, headline, and biography) lives in `index.html` and `about.html`. Open those files in any text editor and update the displayed strings directly.
+    Personal information (your name, headline, and biography) lives in `index.html` and `pages/About.html`. Open those files in any text editor and update the displayed strings directly.
   </Step>
 </Steps>
 
@@ -142,17 +142,15 @@ sys.witch-v2/
 │   └── writing.js
 ├── images/
 │   └── screenshots/
+├── pages/
+│   ├── About.html
+│   ├── CaseStudies.html
+│   ├── Contact.html
+│   ├── Projects.html
+│   ├── Skills.html
+│   └── Writing.html
 ├── .nojekyll              ← keeps GitHub Pages from processing files through Jekyll
-├── about.html
-├── articles.html
-├── casestudies.html
-├── contact.html
-├── index.html             ← homepage and GitHub Pages entry point
-├── projects.html
-├── skills.html
-├── testimonials.html
-├── work.html
-└── writing.html
+└── index.html             ← homepage and GitHub Pages entry point
 ```
 
 ## The `.nojekyll` File

@@ -1,7 +1,7 @@
 ---
-title: "TomeCard: Writing Archive Card Component"
+title: "TomeCard: Writing Archive Entry Cards for Sys.Witch"
 sidebarTitle: "Writing Cards"
-description: "TomeCard renders individual writing post entries from the writing data file, displaying title, excerpt, publication date, channel category, and an external link."
+description: "TomeCard renders writing entries from writing.js with title, excerpt, date, channel label, and an Invoke Text ghost button linking to the full post."
 ---
 
 `TomeCard` is the display component for individual writing post entries on the Writing Archive page. Each card is styled like a page torn from a spell book — a neon-purple left border, a `font-display` title that glows on hover, and a ghost-button link that drifts rightward with a `→` arrow when the card is focused. Cards scroll into view with a staggered Framer Motion fade-and-rise animation based on their position in the list.
@@ -15,7 +15,7 @@ Inside the card, the structure is top-to-bottom:
 1. **Header row** — a `writing` sigil icon (neon-purple, `opacity-70` → `opacity-100` on hover) alongside the channel name in `font-mono text-xs text-neon-purple tracking-widest uppercase`. A `<time>` element on the right shows the `date` value in the same mono style.
 2. **Title** — `font-display text-2xl text-text-primary`, transitioning to `text-glow-purple` on hover.
 3. **Excerpt** — `font-sans text-text-secondary leading-relaxed`, filling the remaining vertical space via `flex-grow`.
-4. **Action link** — a `GlyphButton` in `ghost` / `purple` variant with the label `"Invoke Text"` and an animated `→` that translates right on hover. The button links to the `url` field of the article, which opens externally.
+4. **Action link** — a `GlyphButton` in `ghost` / `purple` variant with the label `"Invoke Text"` and an animated `→` that translates right on hover. The `url` field in the data shape is intended for the live post link; wiring it to the button requires passing an `onClick` (e.g. `window.open(article.url, "_blank")`) in the page that renders `TomeCard`.
 
 ## Props
 

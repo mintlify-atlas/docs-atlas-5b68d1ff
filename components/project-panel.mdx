@@ -1,14 +1,14 @@
 ---
 title: "ProjectPanel and RuneTile: Portfolio Content Components"
 sidebarTitle: "Project Panel"
-description: "ProjectPanel renders a featured project card with image, tags, and action links. RuneTile displays individual skills with mastery levels and animated sigil icons."
+description: "ProjectPanel shows a project card with image, tags, and GlyphButton links. RuneTile displays each skill with a mastery colour badge and lime glow on hover."
 ---
 
 The `ProjectPanel` and `RuneTile` components are the primary content-display units for the Projects and Skills pages respectively. Both pull from their corresponding data files and translate raw configuration objects into richly styled, animated cards that match the sys.witch cyber-occult aesthetic — neon glows, monospace type, and Framer Motion entrance animations throughout.
 
 ## ProjectPanel
 
-`ProjectPanel` renders the detail view for a single project. It sits in the right-hand column of the Projects page alongside the `SummoningCircle` selector grid. When a project is selected, Framer Motion animates the panel into view with a slide-and-fade transition; when no project is selected a placeholder sigil icon prompts the user to make a choice.
+`ProjectPanel` renders the detail view for a single project. It sits in the right-hand column of the Projects page alongside the `SummoningCircle` selector grid. When a project is selected, Framer Motion animates the panel into view with a slide-and-fade transition; when no project is selected a placeholder `projects` sigil icon prompts the user to make a choice.
 
 The panel receives a single `project` prop — an object sourced directly from `data/projects.js`.
 

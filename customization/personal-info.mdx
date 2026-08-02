@@ -1,41 +1,37 @@
 ---
-title: "Personalizing Your Sys.Witch V2 Portfolio"
+title: "Personalizing Sys.Witch V2 Portfolio Content and Data"
 sidebarTitle: "Personal Info"
-description: "Replace the default placeholder content in Sys.Witch V2 with your own name, biography, projects, skills, writing, and contact details across the portfolio pages."
+description: "Replace placeholder content in Sys.Witch V2 with your own name, biography, projects, skills, writing, and case study details across all data files."
 ---
 
-Sys.Witch V2 separates content from presentation so you can personalize the theme without touching any CSS or component logic. Your portfolio text lives in two places: the HTML page files at the repository root — `index.html`, `about.html`, `contact.html`, and so on — and the JavaScript data files inside the `data/` folder. The HTML files control page-level prose like your name, headline, and biography. The `data/*.js` files define structured collections: projects, skills, writing posts, and case studies. Update both, and the theme renders your content through the existing component architecture automatically.
+Sys.Witch V2 separates content from presentation so you can personalize the theme without touching any CSS or component logic. Your portfolio content lives in the JavaScript data files inside the `data/` folder. Each file defines a structured collection — projects, skills, writing posts, or case studies — that the React components consume and render automatically. Update the data files, and the theme renders your content through the existing component architecture.
 
 ## Where Content Lives
 
-The theme organizes editable content into two layers:
+The theme organizes editable content into structured data files:
 
 <CardGroup cols={2}>
-  <Card title="HTML Page Files" icon="file-code">
-    `index.html`, `about.html`, `contact.html`, and other root-level files hold your name, headline, biography text, and contact details. Edit these directly in any text editor.
+  <Card title="Page-Level Content" icon="file-code">
+    Your name, headline, biography, and contact details live as text inside the React page components. Edit the string content directly inside the relevant page component in the `pages/` directory.
   </Card>
   <Card title="Data Files" icon="database">
-    `data/projects.js`, `data/skills.js`, `data/writing.js`, `data/caseStudies.js`, and `data/sigils.js` hold structured portfolio content rendered by React components.
+    `data/projects.js`, `data/skills.js`, `data/writing.js`, and `data/caseStudies.js` hold structured portfolio content rendered by the theme's React components.
   </Card>
 </CardGroup>
 
 ## Step-by-Step Personalization
 
 <Steps>
-  <Step title="Update index.html — Name, Headline, and Introduction">
-    Open `index.html` at the repository root. Replace the portfolio-owner name, professional headline, and homepage introduction paragraph with your own. This is the first page visitors see and the GitHub Pages entry file, so it should reflect your identity clearly.
-
-    Look for the display name, role title, and introductory copy in the main content section. Keep the surrounding HTML structure intact — only replace the text content between the tags.
+  <Step title="Update your name, headline, and introduction">
+    Open the home page component and replace the portfolio-owner name, professional headline, and homepage introduction with your own. This is the first page visitors see, so it should reflect your identity clearly.
 
     <Tip>
       The homepage headline uses the `font-display` class (Tektur typeface), so short, punchy titles read best at this level.
     </Tip>
   </Step>
 
-  <Step title="Update about.html — Biography and Background">
-    Open `about.html` and replace the biography, background story, career goals, and personal narrative with your own. This page is rendered through the `TimelineEntry` and `TraitSigilGrid` components, which pull from the page markup and from supporting data.
-
-    Use this page to explain your background, interests, career path, education, creative influences, or transition story. The timeline structure works well for milestone-based career narratives.
+  <Step title="Update your biography and background">
+    Open the About page component and replace the biography, background story, and career narrative with your own. The timeline structure works well for milestone-based career histories.
   </Step>
 
   <Step title="Update data/projects.js — Featured Work">
@@ -68,7 +64,7 @@ The theme organizes editable content into two layers:
     | `bindingNotes` | No | A thematic annotation — displayed as flavour text on the card |
 
     <Note>
-      Fields like `demoUrl`, `readmeUrl`, and `bindingNotes` are optional. If you omit them, the `ProjectPanel` component will not render those links or annotations for that entry.
+      Fields `demoUrl`, `readmeUrl`, and `bindingNotes` are all optional. If you omit them, the `ProjectPanel` component will not render those links or annotations for that entry.
     </Note>
   </Step>
 
@@ -102,7 +98,7 @@ The theme organizes editable content into two layers:
   </Step>
 
   <Step title="Update data/writing.js — Writing Archive">
-    Open `data/writing.js` and replace the writing entries with your own posts, articles, or essays. Each entry is rendered by the `TomeCard` component on `writing.html`.
+    Open `data/writing.js` and replace the writing entries with your own posts, articles, or essays. Each entry is rendered by the `TomeCard` component on the Writing page.
 
     ```js
     // data/writing.js — full object shape
@@ -127,7 +123,7 @@ The theme organizes editable content into two layers:
   </Step>
 
   <Step title="Update data/caseStudies.js — Detailed Project Breakdowns">
-    Open `data/caseStudies.js` and replace the case study entries with your own project post-mortems or technical deep-dives. Each entry is rendered as a `RitualReport` on `casestudies.html`. The `sections` array controls the structured breakdown content.
+    Open `data/caseStudies.js` and replace the case study entries with your own project post-mortems or technical deep-dives. Each entry is rendered as a `RitualReport` on the Case Studies page. The `sections` array controls the structured breakdown content.
 
     ```js
     // data/caseStudies.js — full object shape
@@ -168,8 +164,8 @@ The theme organizes editable content into two layers:
     </Tip>
   </Step>
 
-  <Step title="Update contact.html — Contact Details and Social Links">
-    Open `contact.html` and replace all placeholder contact information with your own. This includes:
+  <Step title="Update contact details and social links">
+    Open the Contact page component and replace all placeholder contact information with your own. This includes:
 
     - **Email address** — the primary contact method
     - **GitHub profile URL** — link to your public GitHub account
@@ -177,10 +173,10 @@ The theme organizes editable content into two layers:
     - **Résumé or CV download link** — a direct link to a PDF or hosted document
     - Any additional external profiles you want to surface
 
-    The `SummoningForm` component handles the contact form UI. If you want to wire the form to a backend service (e.g. Formspree, Netlify Forms), update the form `action` attribute in the HTML.
+    The `SummoningForm` component handles the contact form UI. If you want to wire the form to a backend service (e.g. Formspree, Netlify Forms), update the form submission handler in the component.
 
     <Warning>
-      Remove all placeholder links (those pointing to `#`) before publishing your personalized site. Any `#` href tells visitors the link is not yet wired up.
+      Remove all placeholder links (those pointing to `"#"`) before publishing your personalized site. Any `#` href tells visitors the link is not yet wired up.
     </Warning>
   </Step>
 </Steps>
@@ -189,14 +185,12 @@ The theme organizes editable content into two layers:
 
 Use this table as a final review before publishing your personalized site.
 
-| File | What to Update |
+| Location | What to Update |
 |---|---|
-| `index.html` | Portfolio-owner name, professional headline, homepage introduction |
-| `about.html` | Biography, background narrative, timeline milestones, trait descriptions |
+| Home page component | Portfolio-owner name, professional headline, homepage introduction |
+| About page component | Biography, background narrative, timeline milestones, trait descriptions |
 | `data/projects.js` | Project titles, descriptions, tags, images, demo/source URLs, binding notes |
 | `data/skills.js` | Skill names, categories, mastery levels, descriptions, sigil IDs |
 | `data/writing.js` | Post titles, excerpts, publication dates, channel labels, article URLs |
 | `data/caseStudies.js` | Case study titles, section headings, section content, sigil IDs |
-| `contact.html` | Email, GitHub, LinkedIn, résumé link, any additional social profiles |
-| `work.html` | Professional experience, job titles, employers, dates, responsibilities |
-| `testimonials.html` | Testimonial quotes, contributor names, roles or relationships |
+| Contact page component | Email, GitHub, LinkedIn, résumé link, any additional social profiles |

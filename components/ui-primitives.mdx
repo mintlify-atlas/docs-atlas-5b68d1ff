@@ -1,7 +1,7 @@
 ---
-title: "GlowFrame and GlyphButton: Core UI Primitives"
+title: "GlowFrame and GlyphButton: Sys.Witch V2 Core UI Primitives"
 sidebarTitle: "UI Primitives"
-description: "GlowFrame wraps content in a neon-bordered card with an animated glow effect. GlyphButton is the themed action button with hover glow states and neon color variants."
+description: "GlowFrame wraps any content in a neon card with corner brackets and glow. GlyphButton is a themed action button with three variants and four neon colors."
 ---
 
 `GlowFrame` and `GlyphButton` are the two foundational building blocks that give Sys.Witch V2 its consistent cyber-occult feel across every page. `GlowFrame` supplies the card surface — a semi-transparent elevated panel with hairline neon borders and decorative corner brackets that flare brighter on hover. `GlyphButton` is the primary interactive control, combining uppercase display typography, an optional inline `Sigil` icon, three visual variants, and a scan-line shimmer animation that plays on hover. Both components accept a `color` prop that propagates the chosen neon accent through borders, shadows, and focus rings without any extra CSS.
@@ -66,7 +66,7 @@ import { GlowFrame } from "@/components/ui/GlowFrame";
 
 ## GlyphButton
 
-`GlyphButton` is a `<button>` element styled with the Tektur display typeface (`font-display`), uppercase text, and `tracking-widest` letter-spacing. It supports three visual variants (`outline`, `solid`, `ghost`) across all four neon colors. An optional `sigilId` prop injects a `Sigil` icon to the left of the label text. A `motion.path` scan-line overlay (`bg-gradient-to-b from-transparent via-white/5 to-transparent`) animates upward on hover via the custom `scan` keyframe animation, giving buttons a holographic shimmer.
+`GlyphButton` is a `<button>` element styled with the Tektur display typeface (`font-display`), uppercase text, and `tracking-widest` letter-spacing. It supports three visual variants (`outline`, `solid`, `ghost`) across all four neon colors. An optional `sigilId` prop injects a `Sigil` icon to the left of the label text. A `<span>` scan-line overlay (`bg-gradient-to-b from-transparent via-white/5 to-transparent`) animates upward on hover via the custom `scan` keyframe animation (`group-hover:animate-[scan_2s_ease-in-out_infinite]`), giving buttons a holographic shimmer.
 
 ### Props
 

@@ -1,10 +1,10 @@
 ---
-title: "Deploy Sys.Witch V2 to GitHub Pages"
+title: "Deploying Sys.Witch V2 to GitHub Pages: Full Guide"
 sidebarTitle: "Deployment"
-description: "Publish your Sys.Witch V2 portfolio to GitHub Pages in four steps: create a repository, upload the theme files, enable Pages from Settings, and verify the live URL."
+description: "Publish your Sys.Witch V2 portfolio to GitHub Pages in four steps: upload the theme files, enable Pages from Settings, and verify the live URL."
 ---
 
-GitHub Pages serves static files directly from a repository branch — which is exactly what Sys.Witch V2 is built for. The pre-compiled `assets/` bundles, the root-level HTML pages, and the `.nojekyll` file are everything GitHub Pages needs. No build configuration, no workflow YAML, and no `_config.yml` are required. Follow the four steps below and your portfolio will be live at a public URL within minutes of uploading.
+GitHub Pages serves static files directly from a repository branch — which is exactly what Sys.Witch V2 is built for. The pre-compiled `assets/` bundles, the root-level `index.html`, the `pages/` subfolder, and the `.nojekyll` file are everything GitHub Pages needs. No build configuration, no workflow YAML, and no `_config.yml` are required. Follow the four steps below and your portfolio will be live at a public URL within minutes of uploading.
 
 ## Required Repository Structure
 
@@ -16,13 +16,18 @@ GitHub Pages serves static files directly from a repository branch — which is 
 your-repo/
 ├── .nojekyll
 ├── index.html
-├── about.html
-├── projects.html
 ├── assets/
 │   ├── main.css
 │   └── main.js
 ├── components/
-└── data/
+├── data/
+└── pages/
+    ├── About.html
+    ├── CaseStudies.html
+    ├── Contact.html
+    ├── Projects.html
+    ├── Skills.html
+    └── Writing.html
 ```
 
 **Incorrect — `index.html` buried inside a subfolder:**
@@ -56,7 +61,7 @@ When uploading from a downloaded ZIP, extract the ZIP first, then upload the **c
     3. Open your local `sys.witch-v2` folder and select all of its contents — including hidden files if your OS shows them (`.nojekyll` starts with a dot).
     4. Drag the selected files and folders into the GitHub upload area.
     5. Verify in the file list that `index.html` appears at the top level, not nested inside another folder.
-    6. Confirm that `.nojekyll` and the `assets/` folder were included.
+    6. Confirm that `.nojekyll`, the `assets/` folder, and the `pages/` folder were included.
     7. Enter a commit message such as `Initial theme upload`.
     8. Select **Commit changes**.
 
@@ -161,7 +166,7 @@ Sys.Witch V2 does not use Jekyll. The `assets/main.css` and `assets/main.js` bun
 
     1. Open your browser's developer console (**F12 → Console**) and check for 404 errors on asset files.
     2. Confirm that the entire `assets/` folder was uploaded, including `main.css` and `main.js`.
-    3. Confirm that `components/` and `data/` folders were uploaded — the pre-compiled scripts reference these paths at runtime.
+    3. Confirm that `components/`, `data/`, and `pages/` folders were uploaded — the pre-compiled scripts reference these paths at runtime.
     4. Verify that file paths were not changed after uploading. Internal paths are relative and case-sensitive on GitHub Pages.
     5. Check that filenames have not been accidentally renamed or that capitalization has not changed — `Main.css` and `main.css` are treated as different files.
   </Accordion>
@@ -199,5 +204,5 @@ Sys.Witch V2 does not use Jekyll. The `assets/main.css` and `assets/main.js` bun
 </AccordionGroup>
 
 <Warning>
-  GitHub Pages paths are **case-sensitive**. A link to `Projects.html` will return a 404 if the file is named `projects.html`. Use all-lowercase filenames and match them exactly in every internal link and navigation reference.
+  GitHub Pages paths are **case-sensitive**. A link to `pages/projects.html` will return a 404 if the file is named `pages/Projects.html`. Use filenames that match exactly in every internal link and navigation reference.
 </Warning>

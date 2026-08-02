@@ -1,152 +1,167 @@
 ---
-title: "Updating Navigation Links in Sys.Witch V2"
+title: "Updating Navigation Routes and Links in Sys.Witch V2"
 sidebarTitle: "Navigation"
-description: "Sys.Witch V2 navigation is rendered by PortalNav.js. Learn how page links are structured, how to add or remove pages, and how GitHub Pages handles case-sensitive paths."
+description: "Sys.Witch V2 navigation is rendered by PortalNav.js. Learn how nav items are structured, how to add or remove routes, and how the mobile overlay behaves."
 ---
 
-Navigation in Sys.Witch V2 is managed by a single component: `components/layout/PortalNav.js`. This file renders the site-wide navigation bar that appears on every page and provides both the desktop horizontal link row and the mobile slide-down overlay. Because the theme is a static site with no client-side router, nav links are standard HTML anchor tags pointing to relative file paths. Understanding how those paths are structured — and how GitHub Pages resolves them — makes adding, removing, or renaming pages straightforward.
+Navigation in Sys.Witch V2 is managed by a single component: `components/layout/PortalNav.js`. This file renders the site-wide navigation bar that appears on every page, providing both the desktop horizontal link row and the mobile full-screen overlay. Because the theme is a **React single-page application** powered by React Router v6, all navigation uses client-side routing — there are no separate `.html` files per page. Each nav item maps to a route path, and React Router handles the page transition without a full browser reload.
 
 ## How Navigation Works
 
-`PortalNav.js` is a shared layout component included in `components/layout/Layout.js`, which wraps every page. The nav renders links to each of the site's HTML files using relative URLs. When a visitor clicks a link, the browser navigates directly to the corresponding `.html` file at the repository root.
+`PortalNav.js` reads its link configuration from a static array named `Nd` (the nav items array) defined at the top of the component. Each entry in that array describes one nav item: the route path, the display label, the decorative sigil ID, and the neon accent color. The component maps over this array to render a `<NavLink>` for each entry using React Router's `NavLink` component, which automatically applies an active class when the current route matches the link's path.
 
-Because the theme uses relative paths rather than absolute paths, the navigation works correctly whether the site is served from `https://apursley2012.github.io/sys.witch-v2/`, a custom domain, or opened locally as a file in the browser.
+The nav is included in the top-level layout wrapper that wraps every route, so it appears consistently across the entire application without needing to be imported on a per-page basis.
 
-<Tip>
-  Always use relative paths (e.g. `about.html`) rather than root-relative paths (e.g. `/about.html`) in nav links. Root-relative paths break when the site is hosted at a subdirectory URL like `https://username.github.io/repo-name/`.
-</Tip>
+## Default Navigation Items
 
-## Default Navigation Pages
+The `Nd` array in `PortalNav.js` defines these seven routes in order:
 
-The standard nav in Sys.Witch V2 links to these pages in order:
+| Label | Path | Sigil ID | Accent Color |
+|---|---|---|---|
+| Portal | `/` | `home` | `purple` |
+| Origin | `/about` | `about` | `cyan` |
+| Conjured Works | `/projects` | `projects` | `magenta` |
+| Arcana | `/skills` | `skills` | `lime` |
+| Tomes | `/writing` | `writing` | `purple` |
+| Ritual Reports | `/case-studies` | `case-studies` | `cyan` |
+| Cast Message | `/contact` | `contact` | `magenta` |
 
-| Label | File | Purpose |
-|---|---|---|
-| Home | `index.html` | Main landing page and GitHub Pages entry file |
-| About | `about.html` | Biography, background, and trait grid |
-| Projects | `projects.html` | Featured project portfolio |
-| Skills | `skills.html` | Skills, technologies, and capabilities |
-| Writing | `writing.html` | Writing archive and long-form posts |
-| Case Studies | `casestudies.html` | Detailed project and technical breakdowns |
-| Contact | `contact.html` | Contact details and communication links |
+<Note>
+  The nav labels are thematic — "Portal" for the home route, "Origin" for about, "Conjured Works" for projects, "Arcana" for skills, "Tomes" for writing, "Ritual Reports" for case studies, and "Cast Message" for contact. Update the `label` field in the `Nd` array if you want to use different display names.
+</Note>
 
-## Link Syntax
+## Nav Item Structure
 
-Use standard relative `href` attributes pointing to the HTML filename. The correct pattern for every page in the nav is:
+Each object in the `Nd` array follows this shape:
 
-```html
-<a href="index.html">Home</a>
-<a href="about.html">About</a>
-<a href="projects.html">Projects</a>
-<a href="skills.html">Skills</a>
-<a href="writing.html">Writing</a>
-<a href="casestudies.html">Case Studies</a>
-<a href="contact.html">Contact</a>
+```js
+// components/layout/PortalNav.js — nav item shape
+{
+  path: "/projects",
+  label: "Conjured Works",
+  sigilId: "projects",
+  color: "magenta"
+}
 ```
 
-<Warning>
-  GitHub Pages paths are **case-sensitive**. If your file is named `caseStudies.html` but your nav link points to `casestudies.html`, the link will return a 404 on the live site — even if it works when you open the file locally on Windows or macOS, which use case-insensitive filesystems. File names and link `href` values must match exactly, character for character.
-</Warning>
+| Field | Description |
+|---|---|
+| `path` | The React Router route path — must match a `<Route path>` in the app's router config |
+| `label` | The display text rendered in the nav bar |
+| `sigilId` | References a sigil in `data/sigils.js` — controls the decorative SVG icon beside the label |
+| `color` | One of `"purple"`, `"cyan"`, `"magenta"`, or `"lime"` — controls the active-state neon accent |
 
 ## Adding a New Page
 
-To add a new section to the portfolio — for example, a Testimonials or Work History page — follow these steps:
+To add a new section to the portfolio — for example, a Work History or Testimonials page — follow these steps:
 
 <Steps>
-  <Step title="Create the HTML file at the repository root">
-    Create a new `.html` file in the root of the repository, at the same level as `index.html`. Give it a lowercase, hyphenated filename with no spaces:
-
-    ```
-    sys.witch-v2/
-    ├── index.html
-    ├── about.html
-    ├── testimonials.html   ← new file placed here
-    └── ...
-    ```
-
-    Copy the structure from an existing page like `about.html` to start with the correct `<head>`, asset imports, and `Layout` component wrapper already in place.
+  <Step title="Create the new route component">
+    Create a new page component in the `pages/` directory (or whichever directory your page components live in), following the structure of an existing page like `About.js` or `Projects.js`.
   </Step>
 
-  <Step title="Add the link in PortalNav.js">
-    Open `components/layout/PortalNav.js` and add a new anchor element to the nav link list, using the same relative path pattern as the existing entries:
+  <Step title="Register the route in the router config">
+    Open the file where your React Router routes are defined and add a new `<Route>` entry for the new page path:
 
-    ```html
-    <a href="testimonials.html">Testimonials</a>
+    ```jsx
+    <Route path="/work" element={<WorkHistory />} />
     ```
 
-    Place the new link in the order you want it to appear in the navigation bar. The desktop nav renders links horizontally in the order they appear in the component.
+    The `path` value must exactly match what you will use in the `Nd` nav item array.
   </Step>
 
-  <Step title="Add content and test the link">
-    Populate the new page with your content using the same data file or inline HTML approach as the rest of the theme. Then open the site locally or push to GitHub and confirm the new nav link loads the correct page.
+  <Step title="Add the nav item to PortalNav.js">
+    Open `components/layout/PortalNav.js` and add a new object to the `Nd` array, using the same shape as the existing entries:
+
+    ```js
+    {
+      path: "/work",
+      label: "Work History",
+      sigilId: "work",
+      color: "lime"
+    }
+    ```
+
+    Place the new object at the position in the array where you want the link to appear in the nav bar. The desktop nav renders links in the order they appear in the array.
+  </Step>
+
+  <Step title="Add content and test the route">
+    Populate the new page component with your content. Then run the app locally and confirm the new nav link navigates to the correct page, and that the active-state styling applies correctly when the route is current.
   </Step>
 </Steps>
 
 ## Removing a Page
 
-To remove a page from the navigation, delete or comment out its anchor element in `PortalNav.js`. You do not need to delete the HTML file itself — an unlinked file simply becomes inaccessible through the nav but remains at its direct URL if you need it later.
+To remove a page from the navigation, delete its object from the `Nd` array in `PortalNav.js`. The route itself can remain registered in the router — an unlinked route is still accessible at its direct URL but simply will not appear in the nav.
 
-```html
-<!-- Remove or comment out the link you no longer want in the nav -->
-<!-- <a href="testimonials.html">Testimonials</a> -->
+```js
+// Remove the object for the route you no longer want in the nav
+// Before:
+{ path: "/work", label: "Work History", sigilId: "work", color: "lime" }
+
+// After: delete the entry entirely from the Nd array
 ```
 
 ## Mobile Navigation Behavior
 
-On mobile viewports, `PortalNav.js` renders the nav links as a full-width overlay that slides in from the top of the screen. The overlay uses a `backdrop-blur` filter and toggles visibility by switching between the `translate-y-0` (visible) and `-translate-y-full` (hidden) transform classes via JavaScript.
+On mobile viewports, `PortalNav.js` renders the nav links as a full-screen overlay that slides in from above the viewport. The overlay is toggled by a hamburger-style button fixed in the top-right corner at `z-index: 50`. The nav panel itself sits at `z-index: 40`.
+
+Visibility is controlled by toggling between two Tailwind translate classes driven by a React state boolean:
 
 ```css
-/* Visible state — overlay slides into view */
-.translate-y-0    { transform: translateY(0); }
+/* Visible state — overlay slides into the viewport */
+.translate-y-0     { transform: translateY(0); }
 
 /* Hidden state — overlay is pushed above the viewport */
 .-translate-y-full { transform: translateY(-100%); }
 ```
 
-A hamburger-style toggle button in the fixed header controls the state switch. The overlay sits at `z-index: 40` and uses `backdrop-blur-xl` to blur the page content behind it, preserving the atmospheric aesthetic on small screens.
+When the overlay is open, it uses `backdrop-blur-xl` to blur the page content behind it. On desktop breakpoints (`md:` and above), the nav switches to a fixed horizontal bar with `md:backdrop-blur-md`, and the translate class is permanently overridden to `md:translate-y-0` so the bar is always visible regardless of the mobile toggle state.
+
+Clicking any nav link calls the toggle state setter to close the mobile overlay, so the user is not left staring at a full-screen nav after navigating.
 
 <Note>
-  If you add many new pages to the nav, test the mobile overlay carefully. A large number of links can cause the overlay to overflow the viewport height on very small screens. Consider grouping secondary pages under a dropdown or a separate links section if the nav grows significantly.
+  If you add many new pages to the nav, test the mobile overlay carefully. A large number of links can cause the overlay content to overflow the viewport height on very small screens. Consider grouping secondary pages under a separate section if the nav grows significantly.
 </Note>
 
-## Renaming a Page
+## Renaming a Route
 
-If you rename an HTML file, you must also update every reference to that filename across the project:
+If you rename a route — for example, changing `/case-studies` to `/deep-dives` — you must update it in three places to keep everything consistent:
 
 <Steps>
-  <Step title="Rename the file">
-    Rename the `.html` file at the repository root. Use lowercase and hyphens consistently — do not introduce capitals that were not there before, as this creates a case-sensitivity mismatch on GitHub Pages.
+  <Step title="Update the route definition">
+    Change the `path` attribute on the `<Route>` in your router config to the new path string.
   </Step>
   <Step title="Update PortalNav.js">
-    Update the `href` in `PortalNav.js` to match the new filename exactly.
+    Update the `path` field in the matching object in the `Nd` array to the new path string.
   </Step>
   <Step title="Search for other references">
-    Search the entire project for the old filename and update any remaining references — for example, in `<a>` tags within page content, `README.md` links, or any JavaScript that constructs URLs dynamically.
+    Search the entire project for the old path string and update any remaining references — for example, in `<Link to>` or `<NavLink to>` components within page content, or in any programmatic `navigate()` calls.
   </Step>
-  <Step title="Test on the live site">
-    Push the changes and confirm the renamed page loads correctly from the live GitHub Pages URL. A local browser test may pass even with a casing mismatch if your operating system uses a case-insensitive filesystem.
+  <Step title="Test navigation">
+    Run the app locally and confirm the renamed route resolves correctly, the nav active state applies on that route, and no other links are broken.
   </Step>
 </Steps>
 
 ## Testing Navigation
 
-After any change to the navigation — adding a page, removing a link, or renaming a file — run through this checklist before publishing:
+After any change to the navigation — adding a route, removing a link, or renaming a path — run through this checklist before publishing:
 
 <CardGroup cols={2}>
   <Card title="Check every nav link" icon="link">
-    Click every link in both the desktop nav and the mobile overlay. Confirm each one loads the correct page with no 404.
+    Click every link in both the desktop nav and the mobile overlay. Confirm each one loads the correct page with no blank screen or routing error.
   </Card>
   <Card title="Test on mobile" icon="mobile">
     Open the site on a mobile-width viewport or use browser DevTools to simulate a small screen. Confirm the mobile overlay opens, closes, and that all links are tappable.
   </Card>
-  <Card title="Verify exact filenames" icon="file">
-    Compare each `href` value in `PortalNav.js` against the exact filename in the repository root. Capitalization must match.
+  <Card title="Verify active states" icon="sparkles">
+    Navigate to each route and confirm the correct nav item lights up in its assigned neon accent color. The `NavLink` active class is applied automatically when the current path matches.
   </Card>
-  <Card title="Test the live URL" icon="globe">
-    After pushing to GitHub, test navigation at the live GitHub Pages URL — not just locally. Case-sensitivity issues only appear on the live server.
+  <Card title="Test the home route" icon="house">
+    The home route uses `path="/"` — confirm it only activates the Portal link when on the root path, not on every route, since all paths start with `/`.
   </Card>
 </CardGroup>
 
 <Warning>
-  Do not rename `index.html`. It is the required GitHub Pages entry file. If `index.html` is absent or renamed, GitHub Pages will serve a 404 for the root URL of your site.
+  Do not remove or rename the root route (`path="/"`). It is the application entry point. If the root route is missing, React Router will not match any URL and the app will render a blank page or a 404 for the root URL.
 </Warning>

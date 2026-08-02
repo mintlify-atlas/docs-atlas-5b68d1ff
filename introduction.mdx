@@ -1,7 +1,7 @@
 ---
-title: "Sys.Witch V2: A Cyber-Occult Portfolio Theme"
+title: "Sys.Witch V2: A Cyber-Occult Static Portfolio Theme"
 sidebarTitle: "Introduction"
-description: "Sys.Witch V2 is a React-based static portfolio theme with a cyber-occult aesthetic, neon palette, animated components, and GitHub Pages deployment out of the box."
+description: "Sys.Witch V2 is a React-based static portfolio theme with a cyber-occult aesthetic, neon palette, animated components, and GitHub Pages deployment ready."
 ---
 
 Sys.Witch V2 is a static single-page-application portfolio theme that compiles to plain HTML, CSS, and JavaScript — no server, no database, no backend required. It was built for developers, designers, technical writers, digital artists, and any creative professional who wants an atmospheric, personality-driven portfolio rather than another clean-but-forgettable landing page. Every visual decision is deliberate: deep near-black backgrounds, four neon accent colors, animated particle effects, and a sigil-based icon system combine to create a site that feels as expressive as the work it showcases.
@@ -16,11 +16,13 @@ Sys.Witch V2 belongs to the **Mystical and Haunted** design category. The visual
 | Background surface | `--bg-surface` | `#0A0A12` |
 | Background elevated | `--bg-surface-elevated` | `#12101C` |
 | Neon purple (primary accent) | `--neon-purple` | `#B026FF` |
-| Neon cyan | `--neon-cyan` | `#00F3FF` |
 | Neon magenta | `--neon-magenta` | `#FF00FF` |
+| Neon cyan | `--neon-cyan` | `#00F3FF` |
 | Neon lime | `--neon-lime` | `#39FF14` |
+| Neon deep purple (scrollbar) | `--neon-deep-purple` | `#4A00E0` |
 | Text primary | `--text-primary` | `#E2E8F0` |
 | Text secondary | `--text-secondary` | `#94A3B8` |
+| Text muted | `--text-muted` | `#475569` |
 
 ## Key Features
 
@@ -41,20 +43,17 @@ Sys.Witch V2 belongs to the **Mystical and Haunted** design category. The visual
 
 ## Pages Included
 
-Each portfolio section is a separate HTML entry file, making every page directly linkable and independently loadable.
+Each portfolio section is a separate HTML entry file. The homepage lives at the repository root as `index.html`; all other pages are located inside the `pages/` subfolder.
 
 | File | Purpose |
 |---|---|
 | `index.html` | Main homepage and GitHub Pages entry file |
-| `about.html` | Biography and background |
-| `articles.html` | Article index |
-| `casestudies.html` | Detailed project and technical breakdowns |
-| `contact.html` | Contact details and communication links |
-| `projects.html` | Featured project portfolio |
-| `skills.html` | Skills, technologies, and capabilities |
-| `testimonials.html` | Testimonials and feedback |
-| `work.html` | Professional experience and work history |
-| `writing.html` | Writing archive and long-form content |
+| `pages/About.html` | Biography and background |
+| `pages/CaseStudies.html` | Detailed project and technical breakdowns |
+| `pages/Contact.html` | Contact details and communication links |
+| `pages/Projects.html` | Featured project portfolio |
+| `pages/Skills.html` | Skills, technologies, and capabilities |
+| `pages/Writing.html` | Writing archive and long-form content |
 
 ## Tech Stack
 
@@ -63,11 +62,11 @@ Sys.Witch V2 is authored with the following libraries and tools, all compiled in
 - **React** — component-based UI rendering
 - **Tailwind CSS** — utility-first styling compiled to `assets/main.css`
 - **Framer Motion** — declarative animation for entrance transitions and interactive hover states
-- **D3.js** — powers the real-time chart visualizations in the NEXUS DASHBOARD demo project
-- **Radix UI** — accessible primitive components underlying interactive UI elements
+- **Lucide React** — SVG icon set used throughout the component layer
 - **JetBrains Mono** — monospace font for code labels, tags, and sigil identifiers
 - **Tektur** — display font for section headings and project titles
 - **Inter** — body font for readable paragraph text throughout the theme
+- **Audiowide** — decorative display font imported alongside the core type system
 
 ## Repository Relationship
 

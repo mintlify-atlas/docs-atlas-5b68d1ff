@@ -1,10 +1,12 @@
 ---
-title: "writing.js: Writing Archive Data and Sigil Path Registry"
+title: "writing.js: Writing Archive and TomeCard Data Reference"
 sidebarTitle: "Writing"
-description: "writing.js exports the writing posts array for TomeCard components and bundles the complete SVG path registry for all named sigils used across the theme."
+description: "writing.js exports the five portfolio articles rendered as TomeCard components, each with a title, excerpt, ISO date, channel badge, and article URL."
 ---
 
-The `writing.js` file serves a dual purpose in the Sys.Witch data layer. Its primary export is the writing posts array — five (and counting) articles displayed as `TomeCard` components on the Writing page. Its secondary export is the complete SVG path registry (`L`, re-exported as `s`) that provides the raw path geometry for every named sigil used anywhere in the theme: navigation icons, case study headers, skill tiles, and personality trait glyphs on the About page. Both exports live in this single file to keep the SVG data co-located with the content layer rather than scattered across component files.
+The `writing.js` file is the single source of truth for the Writing page. It exports a named array (`a`) of five writing post objects, each displayed as a `TomeCard` component with a title, excerpt, publication date, channel badge, and article link. Editing this file is the only step required to add, remove, or update an article entry — no component changes are needed.
+
+The complete SVG path registry for all named sigils in the theme lives in the companion file `data/sigils.js`, not here. See the [Sigil SVG Path Registry](#export-2--sigil-svg-path-registry) section below for its full documentation.
 
 **Location:** `data/writing.js`
 
@@ -127,7 +129,9 @@ Append a new object to the end of the `a` array. Provide all six fields. Use the
 
 ## Export 2 — Sigil SVG Path Registry
 
-The sigil path registry is the internal constant `L`, re-exported from `writing.js` as `s`. It is a plain JavaScript object whose keys are sigil names and whose values are SVG `d` attribute strings — the raw path geometry drawn into each `<path>` element by `Sigil.js` and other icon consumers across the theme.
+The sigil path registry is the internal constant `L`, exported from `sigils.js` as `s`. It is a plain JavaScript object whose keys are sigil names and whose values are SVG `d` attribute strings — the raw path geometry drawn into each `<path>` element by `Sigil.js` and other icon consumers across the theme.
+
+**Location:** `data/sigils.js`
 
 ### Registry Structure
 
@@ -166,6 +170,7 @@ The registry contains four logical groups of keys:
 ### Full Registry
 
 ```js
+// data/sigils.js
 export const s = {
   // — Navigation —
   home:          "M12 2 L22 12 L12 22 L2 12 Z M12 6 L18 12 L12 18 L6 12 Z M12 10 L14 12 L12 14 L10 12 Z",
@@ -195,9 +200,9 @@ export const s = {
 ```
 
 <Note>
-  The sigil registry is consumed read-only by `Sigil.js` at render time. To add a new sigil, append a new key–value pair to the registry object with a valid SVG path `d` string drawn on a 24 × 24 viewBox. Then reference the new key via `sigilId` in whichever data file needs it.
+  The sigil registry in `data/sigils.js` is consumed read-only by `Sigil.js` at render time. To add a new sigil, append a new key–value pair to the registry object in `sigils.js` with a valid SVG path `d` string drawn on a 24 × 24 viewBox. Then reference the new key via `sigilId` in whichever data file needs it.
 </Note>
 
 <Warning>
-  Do not rename or remove existing registry keys without auditing all data files that reference them. The `sigilId` fields in `skills.js` and `caseStudies.js` will silently resolve to `undefined` if their referenced key is missing, which will render a blank icon with no error thrown.
+  Do not rename or remove existing keys in `data/sigils.js` without auditing all data files that reference them. The `sigilId` fields in `skills.js` and `caseStudies.js` will silently resolve to `undefined` if their referenced key is missing, which will render a blank icon with no error thrown.
 </Warning>

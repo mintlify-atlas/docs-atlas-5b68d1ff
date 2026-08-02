@@ -96,7 +96,7 @@ import { Sigil } from "@/components/sigils/Sigil";
 
 At the geometric center sits a `home` sigil (`size={48}`, `animate`, `color="purple"`) and the `SYS.WITCH` wordmark rendered in the `font-display` (Tektur) typeface with `text-glow-purple`.
 
-Six navigation nodes orbit the rings at 60° intervals on a radius of 160 px. Each node is a Framer Motion `motion.button` that holds a `Sigil` inside a circular `bg-surface-elevated` badge. The badge gains `border-neon-{color}` and `shadow-glow-{color}` on hover, and a floating label fades in above the icon via `opacity-0 → group-hover:opacity-100`. On mobile the orbital layout is hidden (`md:hidden`) and the navigation is presented vertically instead.
+Six navigation nodes orbit the rings at 60° intervals on a radius of 160 px. Each node is a Framer Motion `motion.button` that holds a `Sigil` inside a circular `bg-surface-elevated` badge. The badge gains `border-neon-{color}` and `shadow-glow-{color}` on hover, and a text label fades in **below** the icon via `opacity-0 → group-hover:opacity-100` (positioned with `absolute top-14`). On mobile the entire orbital layout is hidden (`hidden md:block` on its wrapper); the mobile fallback `div` carries `md:hidden pointer-events-none` and renders no navigation children.
 
 ### Usage
 
@@ -124,7 +124,7 @@ export default function HomePage() {
 
 <CardGroup cols={2}>
   <Card title="Navigation Sigils" icon="compass">
-    Used in `PortalRing` and the mobile navigation drawer. Each maps directly to a site route.
+    Used in `PortalRing` for the desktop orbital navigation. Each maps directly to a site route.
 
     | Key | Shape description |
     |-----|-------------------|
@@ -132,7 +132,7 @@ export default function HomePage() {
     | `about` | Concentric circles bisected by a crosshair |
     | `projects` | Nested squares with intersecting grid lines |
     | `skills` | Hexagon with inner hexagon and crossing diagonals |
-    | `writing` | Rounded rectangle with ruled lines and a roof apex |
+    | `writing` | Rectangle with three ruled lines and a chevron apex at the top |
     | `case-studies` | Diamond with a circle at center and axis tick marks |
     | `contact` | Envelope outline with a descending center fold |
   </Card>
