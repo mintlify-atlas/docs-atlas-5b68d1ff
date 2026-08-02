@@ -1,0 +1,78 @@
+---
+title: "Sys.Witch V2: A Cyber-Occult Portfolio Theme"
+sidebarTitle: "Introduction"
+description: "Sys.Witch V2 is a React-based static portfolio theme with a cyber-occult aesthetic, neon palette, animated components, and GitHub Pages deployment out of the box."
+---
+
+Sys.Witch V2 is a static single-page-application portfolio theme that compiles to plain HTML, CSS, and JavaScript — no server, no database, no backend required. It was built for developers, designers, technical writers, digital artists, and any creative professional who wants an atmospheric, personality-driven portfolio rather than another clean-but-forgettable landing page. Every visual decision is deliberate: deep near-black backgrounds, four neon accent colors, animated particle effects, and a sigil-based icon system combine to create a site that feels as expressive as the work it showcases.
+
+## Design Language
+
+Sys.Witch V2 belongs to the **Mystical and Haunted** design category. The visual direction draws from mystical interfaces, dramatic color contrast, and atmospheric storytelling. The palette is intentionally narrow and high-contrast so that portfolio content — projects, writing, case studies — always reads clearly against the dark canvas.
+
+| Role | Color Token | Hex Value |
+|---|---|---|
+| Background base | `--bg-base` | `#050508` |
+| Background surface | `--bg-surface` | `#0A0A12` |
+| Background elevated | `--bg-surface-elevated` | `#12101C` |
+| Neon purple (primary accent) | `--neon-purple` | `#B026FF` |
+| Neon cyan | `--neon-cyan` | `#00F3FF` |
+| Neon magenta | `--neon-magenta` | `#FF00FF` |
+| Neon lime | `--neon-lime` | `#39FF14` |
+| Text primary | `--text-primary` | `#E2E8F0` |
+| Text secondary | `--text-secondary` | `#94A3B8` |
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Animated Particle Field" icon="sparkles">
+    A full-screen canvas-based particle field renders behind every page via `ParticleField.js`. Particles drift and connect with glowing lines, producing a living background that reacts to the viewport without touching portfolio content.
+  </Card>
+  <Card title="SVG Sigil & Rune Icon System" icon="hexagon">
+    `Sigil.js`, `PortalRing.js`, and `RuneTile.js` form a cohesive SVG icon language. Sigils appear as decorative skill markers on the Skills page, as rotating portal rings on section dividers, and as the anchor icons throughout the navigation.
+  </Card>
+  <Card title="Data-Driven Content" icon="database">
+    Portfolio content is separated from rendering logic inside the `data/` folder. Update `projects.js`, `skills.js`, `writing.js`, `caseStudies.js`, and `sigils.js` to swap in your own work without touching any component or stylesheet.
+  </Card>
+  <Card title="GitHub Pages Ready" icon="rocket">
+    The `assets/` folder contains pre-compiled CSS and JavaScript bundles. Drop the repository onto GitHub Pages and it publishes immediately — no build tools, no Node.js install, and no `_config.yml` required.
+  </Card>
+</CardGroup>
+
+## Pages Included
+
+Each portfolio section is a separate HTML entry file, making every page directly linkable and independently loadable.
+
+| File | Purpose |
+|---|---|
+| `index.html` | Main homepage and GitHub Pages entry file |
+| `about.html` | Biography and background |
+| `articles.html` | Article index |
+| `casestudies.html` | Detailed project and technical breakdowns |
+| `contact.html` | Contact details and communication links |
+| `projects.html` | Featured project portfolio |
+| `skills.html` | Skills, technologies, and capabilities |
+| `testimonials.html` | Testimonials and feedback |
+| `work.html` | Professional experience and work history |
+| `writing.html` | Writing archive and long-form content |
+
+## Tech Stack
+
+Sys.Witch V2 is authored with the following libraries and tools, all compiled into the pre-built `assets/` bundles:
+
+- **React** — component-based UI rendering
+- **Tailwind CSS** — utility-first styling compiled to `assets/main.css`
+- **Framer Motion** — declarative animation for entrance transitions and interactive hover states
+- **D3.js** — powers the real-time chart visualizations in the NEXUS DASHBOARD demo project
+- **Radix UI** — accessible primitive components underlying interactive UI elements
+- **JetBrains Mono** — monospace font for code labels, tags, and sigil identifiers
+- **Tektur** — display font for section headings and project titles
+- **Inter** — body font for readable paragraph text throughout the theme
+
+## Repository Relationship
+
+Sys.Witch V2 is maintained as a **standalone repository** at `apursley2012/sys.witch-v2` and is also listed in the [`apursley2012/github-pages-themes`](https://github.com/apursley2012/github-pages-themes) collection — a curated directory of static portfolio themes that links visitors to each theme's live demo, source repository, and issue-request form. The collection repository does not affect how Sys.Witch V2 is deployed or customized; it acts purely as a discovery index.
+
+<Note>
+  The live demo is published at `https://apursley2012.github.io/sys.witch-v2/`. Open it to preview every page, all animations, and the full interactive detail before deploying your own copy.
+</Note>

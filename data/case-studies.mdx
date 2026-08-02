@@ -1,0 +1,156 @@
+---
+title: "caseStudies.js: Case Study Data File Reference"
+sidebarTitle: "Case Studies"
+description: "caseStudies.js exports case study objects with multi-section breakdowns covering problem, process, design decisions, and results for each featured project."
+---
+
+The `caseStudies.js` data file exports the content rendered on the Case Studies page under the heading *Ritual Reports* — deep-dive write-ups that walk through the technical and design decisions behind a featured project. Each case study is a structured array of sections rather than a single prose blob, which lets the component layer handle consistent visual formatting (headings, spacing, sigil icons) while you focus only on the written content.
+
+**Location:** `data/caseStudies.js`
+
+## Data Shape
+
+A case study is composed of two nested interfaces:
+
+```ts
+interface CaseStudy {
+  id: string;        // URL-safe slug, e.g. "nexus-rebuild"
+  title: string;     // Displayed heading, e.g. "RITUAL REPORT: NEXUS DASHBOARD REBUILD"
+  sigilId: string;   // References a named sigil key for the decorative icon
+  sections: Section[];
+}
+
+interface Section {
+  heading: string; // Section title rendered as a sub-heading
+  content: string; // Full paragraph text for the section
+}
+```
+
+## Field Reference — CaseStudy
+
+<ParamField path="id" type="string" required>
+  A URL-safe slug that uniquely identifies the case study, e.g. `"nexus-rebuild"`. Used as a React list key and must be unique across the array. Lowercase, hyphen-separated convention matches `projects.js`.
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  The display heading for the case study. By convention, titles follow the pattern `"RITUAL REPORT: [PROJECT NAME IN CAPS]"` to reinforce the theme's aesthetic. The component renders this in the display font.
+</ParamField>
+
+<ParamField path="sigilId" type="string" required>
+  A key referencing one of the named sigils in `data/sigils.js`. The named page sigils — `"home"`, `"about"`, `"projects"`, `"skills"`, `"writing"`, `"case-studies"`, `"contact"` — are the conventional choices here, as case studies typically correspond to a page or project. The component looks up this key to render the decorative SVG icon in the case study header.
+</ParamField>
+
+<ParamField path="sections" type="Section[]" required>
+  An ordered array of section objects. Sections are rendered in array order, so place the most important narrative context first. There is no enforced minimum or maximum number of sections.
+</ParamField>
+
+## Field Reference — Section
+
+<ParamField path="heading" type="string" required>
+  The section sub-heading, e.g. `"Problem"` or `"Dev Decisions"`. Rendered in a styled heading element above the section content.
+</ParamField>
+
+<ParamField path="content" type="string" required>
+  The full paragraph text for the section. Write in plain prose — no Markdown formatting is applied inside the component. Aim for one to four sentences that are focused and specific.
+</ParamField>
+
+## Standard Section Headings
+
+The following headings represent the canonical structure used in the existing case studies. Sections can be presented in any order and any subset may be omitted when not applicable to the project being described:
+
+| Heading | Purpose |
+|---|---|
+| **Problem** | What was broken, slow, or missing before the work began |
+| **Goal** | The measurable or qualitative target the work aimed to hit |
+| **Process** | How the problem was investigated and approached |
+| **Design Decisions** | Visual and UX choices made and the reasoning behind them |
+| **Dev Decisions** | Technical implementation choices and trade-offs |
+| **Testing & Debugging** | Specific bugs encountered and how they were resolved |
+| **Result** | Concrete outcome — metrics, scores, or observable improvements |
+| **Skills Demonstrated** | A comma-separated list of skills exercised during the work |
+
+<Tip>
+  Not every case study needs all eight sections. A purely technical refactor may have no **Design Decisions** section. A visual redesign may have no **Testing & Debugging** section. Include only what is genuinely relevant.
+</Tip>
+
+## Current Case Studies
+
+Two case studies are currently defined in `data/caseStudies.js`:
+
+<CardGroup cols={2}>
+  <Card title="RITUAL REPORT: NEXUS DASHBOARD REBUILD" icon="chart-line">
+    **id:** `nexus-rebuild` · **sigilId:** `case-studies`
+
+    Sections: Problem, Goal, Process, Design Decisions, Dev Decisions, Testing & Debugging, Result, Skills Demonstrated
+  </Card>
+  <Card title="RITUAL REPORT: ACCESSIBLE ALCHEMY UI" icon="universal-access">
+    **id:** `accessible-alchemy` · **sigilId:** `projects`
+
+    Sections: Problem, Goal, Process, Dev Decisions, Result
+  </Card>
+</CardGroup>
+
+## Complete Example Structure
+
+The following is the full structure of a new case study object, ready to be appended to the array:
+
+```js
+{
+  id: "new-project-slug",
+  title: "RITUAL REPORT: NEW PROJECT NAME",
+  sigilId: "projects",
+  sections: [
+    {
+      heading: "Problem",
+      content:
+        "Describe the specific issue, bottleneck, or gap that made this project necessary.",
+    },
+    {
+      heading: "Goal",
+      content:
+        "State what a successful outcome looks like — be as measurable as possible.",
+    },
+    {
+      heading: "Process",
+      content:
+        "Walk through how you investigated the problem and settled on an approach.",
+    },
+    {
+      heading: "Design Decisions",
+      content:
+        "Explain the visual and UX choices made and why they best served the project.",
+    },
+    {
+      heading: "Dev Decisions",
+      content:
+        "Detail the key technical choices, libraries selected, and trade-offs accepted.",
+    },
+    {
+      heading: "Testing & Debugging",
+      content:
+        "Describe notable bugs encountered during development and how they were resolved.",
+    },
+    {
+      heading: "Result",
+      content:
+        "Quantify the outcome where possible — performance gains, scores, or user impact.",
+    },
+    {
+      heading: "Skills Demonstrated",
+      content: "Skill One, Skill Two, Skill Three.",
+    },
+  ],
+}
+```
+
+## Adding a Case Study
+
+Append a new object conforming to the shape above to the exported array in `data/caseStudies.js`. There are no component changes required.
+
+<Note>
+  The `sigilId` for a case study does not need to correspond to the same project referenced by `id`. It is purely a decorative icon lookup. Use whichever named sigil best fits the visual context — the `"case-studies"` sigil is a safe default.
+</Note>
+
+<Warning>
+  Sections are rendered in the exact order they appear in the `sections` array. There is no automatic sorting or reordering by heading name — structure the array in the narrative order that best tells the story.
+</Warning>

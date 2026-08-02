@@ -1,47 +1,164 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Up and Running with Sys.Witch V2"
+sidebarTitle: "Quickstart"
+description: "Download Sys.Witch V2, open it locally in your browser, and preview every portfolio page in under five minutes — no build tools or Node.js required."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+Sys.Witch V2 ships with pre-compiled assets — the React components, Tailwind CSS utilities, and Framer Motion animations have already been bundled into the `assets/` folder. There is no build step to run, no `npm install` to execute, and no Node.js version to manage. Download the files, start a local server, and every portfolio page is immediately browsable.
 
 ## Prerequisites
 
-Before you begin, you must have:
+You need nothing beyond a modern browser and one of the two retrieval methods below. A local file server is strongly recommended — some browsers block ES module imports when files are opened directly from the filesystem via `file://` URLs, which can produce a blank page or missing styles.
 
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
+<Note>
+  **VS Code Live Server** and `npx serve` are both zero-configuration options. Either works. Pick whichever you already have available.
+</Note>
 
-## Get started
+## Getting Started
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Download or clone the repository">
+    Choose the method that suits your workflow.
+
+    **Option A — Download a ZIP (no Git required):**
+
+    1. Open `https://github.com/apursley2012/sys.witch-v2` in your browser.
+    2. Select the green **Code** button.
+    3. Select **Download ZIP**.
+    4. Extract the ZIP to a folder on your machine.
+
+    **Option B — Clone with Git:**
 
     ```bash
-    npm install your-package
+    git clone https://github.com/apursley2012/sys.witch-v2.git
+    cd sys.witch-v2
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Start a local development server">
+    Open a terminal, navigate to the extracted or cloned folder, and run one of the following commands.
+
+    **Using `npx serve` (recommended — no install required):**
 
     ```bash
-    your-cli init
+    npx serve .
     ```
+
+    `npx serve` will print a local address such as `http://localhost:3000`. Open that address in your browser.
+
+    **Using VS Code Live Server:**
+
+    1. Open the `sys.witch-v2` folder in VS Code.
+    2. Right-click `index.html` in the Explorer panel.
+    3. Select **Open with Live Server**.
+
+    Your browser will open the homepage automatically.
+
+    <Tip>
+      If you open `index.html` directly (double-clicking the file) and the page appears blank, switch to `npx serve` or VS Code Live Server. The `file://` protocol blocks the ES module imports the theme depends on.
+    </Tip>
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+
+  <Step title="Preview the portfolio pages">
+    With the local server running, you can open each portfolio section directly by appending its filename to the local URL:
+
+    | Page | Local URL (example) |
+    |---|---|
+    | Homepage | `http://localhost:3000/index.html` |
+    | About | `http://localhost:3000/about.html` |
+    | Projects | `http://localhost:3000/projects.html` |
+    | Skills | `http://localhost:3000/skills.html` |
+    | Writing | `http://localhost:3000/writing.html` |
+    | Contact | `http://localhost:3000/contact.html` |
+
+    The `PortalNav` navigation bar renders on every page and links to all sections, so you can also navigate by clicking once the homepage loads.
+  </Step>
+
+  <Step title="Customize the content">
+    Portfolio content lives in the `data/` folder. Edit these files to replace the placeholder entries with your own work — no component code or stylesheet changes are needed.
 
     ```bash
-    your-cli start
+    # Open in your editor of choice
+    data/projects.js      # Featured projects (title, description, tags, links)
+    data/skills.js        # Skills and tools (name, category, mastery level)
+    data/writing.js       # Writing archive entries
+    data/caseStudies.js   # Detailed case study breakdowns
+    data/sigils.js        # SVG sigil definitions used by the icon system
     ```
+
+    Personal information (your name, headline, and biography) lives in `index.html` and `about.html`. Open those files in any text editor and update the displayed strings directly.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## File and Folder Structure
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+The repository is organized so that styles, scripts, components, and data stay cleanly separated:
+
+```text
+sys.witch-v2/
+├── .github/
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.md
+│       ├── custom.md
+│       └── feature_request.md
+├── assets/
+│   ├── index.js
+│   ├── index2.js
+│   ├── jsx-runtime.js
+│   ├── main.css          ← compiled Tailwind CSS stylesheet
+│   ├── main.js           ← compiled React + Framer Motion bundle
+│   └── proxy.js
+├── components/
+│   ├── about/
+│   │   ├── TimelineEntry.js
+│   │   └── TraitSigilGrid.js
+│   ├── case/
+│   │   └── RitualReport.js
+│   ├── contact/
+│   │   └── SummoningForm.js
+│   ├── layout/
+│   │   ├── Layout.js
+│   │   ├── ParticleField.js   ← animated particle field background
+│   │   ├── PortalNav.js       ← shared navigation bar
+│   │   └── RuneDivider.js
+│   ├── projects/
+│   │   ├── ProjectPanel.js
+│   │   └── SummoningCircle.js
+│   ├── sigils/
+│   │   ├── PortalRing.js
+│   │   └── Sigil.js
+│   ├── skills/
+│   │   └── RuneTile.js
+│   ├── ui/
+│   │   ├── GlowFrame.js
+│   │   └── GlyphButton.js
+│   └── writing/
+│       └── TomeCard.js
+├── data/
+│   ├── caseStudies.js
+│   ├── projects.js
+│   ├── sigils.js
+│   ├── skills.js
+│   └── writing.js
+├── images/
+│   └── screenshots/
+├── .nojekyll              ← keeps GitHub Pages from processing files through Jekyll
+├── about.html
+├── articles.html
+├── casestudies.html
+├── contact.html
+├── index.html             ← homepage and GitHub Pages entry point
+├── projects.html
+├── skills.html
+├── testimonials.html
+├── work.html
+└── writing.html
+```
+
+## The `.nojekyll` File
+
+The repository includes a file named `.nojekyll` at the root. It is intentionally empty — the filename alone is the instruction. It tells GitHub Pages to serve the files directly without running them through the Jekyll static-site processor. If this file is missing or renamed, GitHub Pages may fail to load the JavaScript bundles inside `assets/`. Keep it in place and leave it empty.
+
+<Warning>
+  Do not rename `.nojekyll` to `nojekyll`, `.nojekyll.txt`, or `nojekyll.md`. Only the exact filename `.nojekyll` is recognized by GitHub Pages.
+</Warning>

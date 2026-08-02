@@ -1,0 +1,119 @@
+{
+  "projectType": "frontend",
+  "projectName": "Sys.Witch V2",
+  "projectDescription": "A mystical cyber-occult static portfolio theme built with React, featuring atmospheric neon aesthetics, animated sigil components, and a structured multi-page layout deployable to GitHub Pages.",
+  "theme": "willow",
+  "primaryColor": "#B026FF",
+  "lightColor": "#00F3FF",
+  "darkColor": "#050508",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "deployment"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/personal-info",
+              "customization/colors-and-fonts",
+              "customization/navigation"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": [
+              "components/layout",
+              "components/portal-nav",
+              "components/particle-field"
+            ]
+          },
+          {
+            "group": "UI Elements",
+            "pages": [
+              "components/sigils",
+              "components/ui-primitives",
+              "components/rune-divider"
+            ]
+          },
+          {
+            "group": "Page Sections",
+            "pages": [
+              "components/project-panel",
+              "components/ritual-report",
+              "components/summoning-form",
+              "components/writing-cards"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Data & Pages",
+        "groups": [
+          {
+            "group": "Data Files",
+            "pages": [
+              "data/projects",
+              "data/skills",
+              "data/case-studies",
+              "data/writing"
+            ]
+          },
+          {
+            "group": "Portfolio Pages",
+            "pages": [
+              "pages/overview",
+              "pages/about",
+              "pages/contact"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Cyber-occult design aesthetic with neon purple, cyan, magenta, and lime accent palette",
+    "Animated particle field background and SVG sigil/rune decorative elements",
+    "Multi-page React SPA with dedicated sections for Projects, Skills, Writing, and Case Studies",
+    "Reusable themed components: PortalNav, GlowFrame, GlyphButton, RuneTile, TomeCard, ProjectPanel",
+    "Data-driven content via modular JS data files (projects, skills, writing, caseStudies, sigils)",
+    "GitHub Pages-ready static build with .nojekyll and relative asset paths",
+    "Responsive layout with Tailwind CSS utility classes and JetBrains Mono / Tektur / Inter fonts",
+    "Accessible Alchemy UI pattern: Radix UI primitives layered with Framer Motion animations"
+  ],
+  "publicApiSurface": [
+    "components/layout/Layout.js — root page wrapper with shared framing",
+    "components/layout/PortalNav.js — site-wide navigation component",
+    "components/layout/ParticleField.js — animated background particle canvas",
+    "components/layout/RuneDivider.js — decorative SVG section divider",
+    "components/sigils/Sigil.js — configurable SVG sigil/rune icon",
+    "components/sigils/PortalRing.js — animated ring accent element",
+    "components/ui/GlowFrame.js — neon-glow content card wrapper",
+    "components/ui/GlyphButton.js — styled action button with glow effects",
+    "components/projects/ProjectPanel.js — featured project card with tags and links",
+    "components/projects/SummoningCircle.js — decorative project section element",
+    "components/skills/RuneTile.js — skill card with mastery indicator and sigil",
+    "components/about/TimelineEntry.js — work/education timeline item",
+    "components/about/TraitSigilGrid.js — personality trait grid with sigil icons",
+    "components/case/RitualReport.js — detailed case study section renderer",
+    "components/writing/TomeCard.js — writing archive card with channel and excerpt",
+    "components/contact/SummoningForm.js — contact/message form component",
+    "data/projects.js — project data array (id, title, description, tags, urls)",
+    "data/skills.js — skills array (id, name, category, mastery, sigilId)",
+    "data/caseStudies.js — case study array with multi-section structure",
+    "data/writing.js — writing posts array and sigil path definitions",
+    "data/sigils.js — SVG path definitions for all named sigil/rune icons"
+  ]
+}

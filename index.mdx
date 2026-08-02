@@ -1,20 +1,68 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Sys.Witch V2: Cyber-Occult Portfolio Theme"
+sidebarTitle: "Home"
+description: "A mystical, atmospheric static portfolio theme built with React, Tailwind CSS, and Framer Motion. Deploy in minutes to GitHub Pages."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Sys.Witch V2 is a bold, atmospheric portfolio theme for developers and creatives who want a site with genuine personality. Built with React and compiled to static HTML, it deploys directly to GitHub Pages with zero configuration — just upload the files, enable Pages, and your site goes live.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn what Sys.Witch V2 is, who it's for, and how the design system is structured.
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get the theme running locally or on GitHub Pages in under five minutes.
+  </Card>
+  <Card title="Deployment" icon="cloud-arrow-up" href="/deployment">
+    Step-by-step guide to publishing your portfolio on GitHub Pages.
+  </Card>
+  <Card title="Customization" icon="palette" href="/customization/personal-info">
+    Replace the default content with your own projects, skills, and writing.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What's Included
+
+Sys.Witch V2 ships as a complete, ready-to-publish portfolio. Every page is pre-built and every component is themed — you customize content, not code.
+
+<CardGroup cols={3}>
+  <Card title="Layout Components" icon="layout" href="/components/layout">
+    Root wrapper, navigation bar, and animated particle field background.
+  </Card>
+  <Card title="UI Primitives" icon="wand-magic-sparkles" href="/components/ui-primitives">
+    GlowFrame, GlyphButton, Sigil, PortalRing, and RuneDivider.
+  </Card>
+  <Card title="Page Sections" icon="grid" href="/components/project-panel">
+    ProjectPanel, RitualReport, SummoningForm, and TomeCard.
+  </Card>
+  <Card title="Projects Data" icon="code" href="/data/projects">
+    Structured JS data file driving the Projects page.
+  </Card>
+  <Card title="Skills Data" icon="list-check" href="/data/skills">
+    Skills array with categories and mastery levels.
+  </Card>
+  <Card title="Case Studies Data" icon="magnifying-glass" href="/data/case-studies">
+    Multi-section case study data with problem/result structure.
+  </Card>
+</CardGroup>
+
+## Design at a Glance
+
+<Steps>
+  <Step title="Cyber-Occult Aesthetic">
+    Deep near-black backgrounds (`#050508`, `#0A0A12`) with neon accents — purple `#B026FF`, cyan `#00F3FF`, magenta `#FF00FF`, and lime `#39FF14` — create a dramatic, atmospheric interface.
+  </Step>
+  <Step title="Animated by Default">
+    The `ParticleField` component renders a live particle canvas behind every page. SVG sigils and rune icons animate on hover via Framer Motion, and the `PortalNav` slides in from the top with a backdrop blur.
+  </Step>
+  <Step title="Data-Driven Content">
+    All portfolio content lives in five JS data files under `data/`. Update your projects, skills, writing, and case studies there — no component code changes needed.
+  </Step>
+  <Step title="Deployable in Minutes">
+    A `.nojekyll` file and relative asset paths mean the built site works at any GitHub Pages project URL with no extra configuration.
+  </Step>
+</Steps>
+
+<Note>
+  No build tools are needed to deploy Sys.Witch V2. The `assets/` folder contains pre-compiled JS and CSS bundles ready for direct static hosting.
+</Note>

@@ -1,0 +1,152 @@
+---
+title: "Updating Navigation Links in Sys.Witch V2"
+sidebarTitle: "Navigation"
+description: "Sys.Witch V2 navigation is rendered by PortalNav.js. Learn how page links are structured, how to add or remove pages, and how GitHub Pages handles case-sensitive paths."
+---
+
+Navigation in Sys.Witch V2 is managed by a single component: `components/layout/PortalNav.js`. This file renders the site-wide navigation bar that appears on every page and provides both the desktop horizontal link row and the mobile slide-down overlay. Because the theme is a static site with no client-side router, nav links are standard HTML anchor tags pointing to relative file paths. Understanding how those paths are structured — and how GitHub Pages resolves them — makes adding, removing, or renaming pages straightforward.
+
+## How Navigation Works
+
+`PortalNav.js` is a shared layout component included in `components/layout/Layout.js`, which wraps every page. The nav renders links to each of the site's HTML files using relative URLs. When a visitor clicks a link, the browser navigates directly to the corresponding `.html` file at the repository root.
+
+Because the theme uses relative paths rather than absolute paths, the navigation works correctly whether the site is served from `https://apursley2012.github.io/sys.witch-v2/`, a custom domain, or opened locally as a file in the browser.
+
+<Tip>
+  Always use relative paths (e.g. `about.html`) rather than root-relative paths (e.g. `/about.html`) in nav links. Root-relative paths break when the site is hosted at a subdirectory URL like `https://username.github.io/repo-name/`.
+</Tip>
+
+## Default Navigation Pages
+
+The standard nav in Sys.Witch V2 links to these pages in order:
+
+| Label | File | Purpose |
+|---|---|---|
+| Home | `index.html` | Main landing page and GitHub Pages entry file |
+| About | `about.html` | Biography, background, and trait grid |
+| Projects | `projects.html` | Featured project portfolio |
+| Skills | `skills.html` | Skills, technologies, and capabilities |
+| Writing | `writing.html` | Writing archive and long-form posts |
+| Case Studies | `casestudies.html` | Detailed project and technical breakdowns |
+| Contact | `contact.html` | Contact details and communication links |
+
+## Link Syntax
+
+Use standard relative `href` attributes pointing to the HTML filename. The correct pattern for every page in the nav is:
+
+```html
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="projects.html">Projects</a>
+<a href="skills.html">Skills</a>
+<a href="writing.html">Writing</a>
+<a href="casestudies.html">Case Studies</a>
+<a href="contact.html">Contact</a>
+```
+
+<Warning>
+  GitHub Pages paths are **case-sensitive**. If your file is named `caseStudies.html` but your nav link points to `casestudies.html`, the link will return a 404 on the live site — even if it works when you open the file locally on Windows or macOS, which use case-insensitive filesystems. File names and link `href` values must match exactly, character for character.
+</Warning>
+
+## Adding a New Page
+
+To add a new section to the portfolio — for example, a Testimonials or Work History page — follow these steps:
+
+<Steps>
+  <Step title="Create the HTML file at the repository root">
+    Create a new `.html` file in the root of the repository, at the same level as `index.html`. Give it a lowercase, hyphenated filename with no spaces:
+
+    ```
+    sys.witch-v2/
+    ├── index.html
+    ├── about.html
+    ├── testimonials.html   ← new file placed here
+    └── ...
+    ```
+
+    Copy the structure from an existing page like `about.html` to start with the correct `<head>`, asset imports, and `Layout` component wrapper already in place.
+  </Step>
+
+  <Step title="Add the link in PortalNav.js">
+    Open `components/layout/PortalNav.js` and add a new anchor element to the nav link list, using the same relative path pattern as the existing entries:
+
+    ```html
+    <a href="testimonials.html">Testimonials</a>
+    ```
+
+    Place the new link in the order you want it to appear in the navigation bar. The desktop nav renders links horizontally in the order they appear in the component.
+  </Step>
+
+  <Step title="Add content and test the link">
+    Populate the new page with your content using the same data file or inline HTML approach as the rest of the theme. Then open the site locally or push to GitHub and confirm the new nav link loads the correct page.
+  </Step>
+</Steps>
+
+## Removing a Page
+
+To remove a page from the navigation, delete or comment out its anchor element in `PortalNav.js`. You do not need to delete the HTML file itself — an unlinked file simply becomes inaccessible through the nav but remains at its direct URL if you need it later.
+
+```html
+<!-- Remove or comment out the link you no longer want in the nav -->
+<!-- <a href="testimonials.html">Testimonials</a> -->
+```
+
+## Mobile Navigation Behavior
+
+On mobile viewports, `PortalNav.js` renders the nav links as a full-width overlay that slides in from the top of the screen. The overlay uses a `backdrop-blur` filter and toggles visibility by switching between the `translate-y-0` (visible) and `-translate-y-full` (hidden) transform classes via JavaScript.
+
+```css
+/* Visible state — overlay slides into view */
+.translate-y-0    { transform: translateY(0); }
+
+/* Hidden state — overlay is pushed above the viewport */
+.-translate-y-full { transform: translateY(-100%); }
+```
+
+A hamburger-style toggle button in the fixed header controls the state switch. The overlay sits at `z-index: 40` and uses `backdrop-blur-xl` to blur the page content behind it, preserving the atmospheric aesthetic on small screens.
+
+<Note>
+  If you add many new pages to the nav, test the mobile overlay carefully. A large number of links can cause the overlay to overflow the viewport height on very small screens. Consider grouping secondary pages under a dropdown or a separate links section if the nav grows significantly.
+</Note>
+
+## Renaming a Page
+
+If you rename an HTML file, you must also update every reference to that filename across the project:
+
+<Steps>
+  <Step title="Rename the file">
+    Rename the `.html` file at the repository root. Use lowercase and hyphens consistently — do not introduce capitals that were not there before, as this creates a case-sensitivity mismatch on GitHub Pages.
+  </Step>
+  <Step title="Update PortalNav.js">
+    Update the `href` in `PortalNav.js` to match the new filename exactly.
+  </Step>
+  <Step title="Search for other references">
+    Search the entire project for the old filename and update any remaining references — for example, in `<a>` tags within page content, `README.md` links, or any JavaScript that constructs URLs dynamically.
+  </Step>
+  <Step title="Test on the live site">
+    Push the changes and confirm the renamed page loads correctly from the live GitHub Pages URL. A local browser test may pass even with a casing mismatch if your operating system uses a case-insensitive filesystem.
+  </Step>
+</Steps>
+
+## Testing Navigation
+
+After any change to the navigation — adding a page, removing a link, or renaming a file — run through this checklist before publishing:
+
+<CardGroup cols={2}>
+  <Card title="Check every nav link" icon="link">
+    Click every link in both the desktop nav and the mobile overlay. Confirm each one loads the correct page with no 404.
+  </Card>
+  <Card title="Test on mobile" icon="mobile">
+    Open the site on a mobile-width viewport or use browser DevTools to simulate a small screen. Confirm the mobile overlay opens, closes, and that all links are tappable.
+  </Card>
+  <Card title="Verify exact filenames" icon="file">
+    Compare each `href` value in `PortalNav.js` against the exact filename in the repository root. Capitalization must match.
+  </Card>
+  <Card title="Test the live URL" icon="globe">
+    After pushing to GitHub, test navigation at the live GitHub Pages URL — not just locally. Case-sensitivity issues only appear on the live server.
+  </Card>
+</CardGroup>
+
+<Warning>
+  Do not rename `index.html`. It is the required GitHub Pages entry file. If `index.html` is absent or renamed, GitHub Pages will serve a 404 for the root URL of your site.
+</Warning>

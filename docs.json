@@ -1,72 +1,98 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Sys.Witch V2",
+  "theme": "willow",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
-  },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "primary": "#B026FF",
+    "light": "#00F3FF",
+    "dark": "#050508"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/apursley2012/sys-witch"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/apursley2012/sys-witch"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "deployment"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/personal-info",
+              "customization/colors-and-fonts",
+              "customization/navigation"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": [
+              "components/layout",
+              "components/portal-nav",
+              "components/particle-field"
+            ]
+          },
+          {
+            "group": "UI Elements",
+            "pages": [
+              "components/sigils",
+              "components/ui-primitives",
+              "components/rune-divider"
+            ]
+          },
+          {
+            "group": "Page Sections",
+            "pages": [
+              "components/project-panel",
+              "components/ritual-report",
+              "components/summoning-form",
+              "components/writing-cards"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Data & Pages",
+        "groups": [
+          {
+            "group": "Data Files",
+            "pages": [
+              "data/projects",
+              "data/skills",
+              "data/case-studies",
+              "data/writing"
+            ]
+          },
+          {
+            "group": "Portfolio Pages",
+            "pages": [
+              "pages/overview",
+              "pages/about",
+              "pages/contact"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
